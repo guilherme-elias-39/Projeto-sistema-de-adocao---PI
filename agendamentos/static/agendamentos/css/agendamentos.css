@@ -334,6 +334,10 @@
     flex-direction: column;
 }
 
+.appointments-list[hidden] {
+    display: none;
+}
+
 .appointment-card {
     position: relative;
 
@@ -499,9 +503,9 @@
     background: #fff1d5;
 }
 
-.status-finished {
-    color: #426e8a;
-    background: #e7f0f7;
+.status-cancelled {
+    color: #a34b4b;
+    background: #fbeaea;
 }
 
 .appointment-type {

@@ -4,10 +4,8 @@ from .models import Agendamento, Conversa, Notificacao
 from django.http import Http404
 from django.contrib.auth.decorators import login_required
 from .forms import AgendamentoForm
+from django.urls import reverse #para redicionar o agend cancelado para o espaço cancelado
 from consultas.models import Animal
-
-
-
 
 # Create your views here.
 @login_required(login_url='login')
@@ -43,7 +41,7 @@ def agendar_visita(request, animal_id):
             except Exception:
                 messages.error(
                     request,
-                    'Não foi possível realizar o agendamento. Verifique a data e o horário.'
+                    'Já há uma visita para essa data e horário. Por favor, escolha outros!'
                 )
                 return render(
                     request,
@@ -75,17 +73,32 @@ def mensagens(request):
         'conversas': conversas, #envia as conversas para o templ que apres. cada uma
     })
 
+
 def agendamentos(request):
 
     agendamentos = Agendamento.objects.filter(
-        usuario=request.user #agendamentos relacionados ao usuário
+        usuario=request.user
     ).select_related('animal', 'animal__instituicao').order_by('-id')
-#select_related- recurso Django ORM para buscar os dados de objetos numa única consulta, sem várias ao banco.
+
+    proximos_count = agendamentos.filter(
+        situacao='pendente'
+    ).count()
+
+    cancelados_count = agendamentos.filter(
+        situacao='cancelado'
+    ).count()
+
+    total_count = agendamentos.count()
 
     return render(
         request,
         'agendamentos/agendamentos.html',
-        {'agendamentos': agendamentos}
+        {
+            'agendamentos': agendamentos,
+            'proximos_count': proximos_count,
+            'cancelados_count': cancelados_count,
+            'total_count': total_count,
+        }
     )
 
 @login_required
@@ -123,6 +136,6 @@ def agend_completo(request, agendamento_id):
                 agendamento.save(update_fields=['situacao'])
                 messages.success(request, 'Agendamento cancelado com sucesso!')
 
-            return redirect('agendamentos')
+            return redirect(f"{reverse('agendamentos')}?aba=cancelled")
 
     return render(request,'agendamentos/agend_completo.html',{'agendamento': agendamento})

@@ -8,11 +8,15 @@
   <nav class="visit-breadcrumb" aria-label="Navegação estrutural">
     <a href="{% url 'pagina_principal' %}">Início</a><span>/</span><a href="{% url 'pesquisa_pets' %}">Encontrar animais</a><span>/</span><span>Agendar visita</span>
   </nav>
+
   <div class="visit-layout">
     <aside class="visit-aside">
       <span class="visit-kicker">Um encontro pode mudar duas vidas</span>
+
       <h1>Conheça seu novo melhor amigo.</h1>
+
       <p>Preencha o formulário para demonstrar interesse em conhecer o animal. A ONG entrará em contato para confirmar a disponibilidade e combinar os detalhes.</p>
+      
       <div class="visit-pet-card">
           {% if animal.imagem %}
               <img src="{{ animal.imagem.url }}" alt="Foto de {{ animal.nome }}">
@@ -24,10 +28,13 @@
               <span>Visita para conhecer</span>
               <strong id="visit-animal-name">{{ animal.nome }}</strong>
               <small>{{ animal.instituicao.nome }} · {{ animal.instituicao.cidade }}</small>
-          </div>
+          </div> 
       </div>
+
       <div class="visit-reassurance"><span aria-hidden="true">♡</span><p>O envio deste formulário é uma solicitação. O agendamento só estará confirmado após o retorno da instituição.</p></div>
+
     </aside>
+
     <section class="visit-form-panel" aria-labelledby="visit-form-title">
       <div class="form-heading"><span class="form-step">SOLICITAÇÃO DE VISITA</span><h2 id="visit-form-title">Vamos combinar uma visita?</h2><p>Informe seus dados e o melhor dia para você.</p></div>
       <form id="schedule-form" method="post">
@@ -51,42 +58,85 @@
                     readonly
                 >
             </div>
+
             <div class="field">
                 <label for="phone">Telefone/WhatsApp <span>*</span></label>
-                <input id="phone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000">
+                <input
+                    id="phone"
+                    name="telefone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="(00) 00000-0000"
+                    value="{{ form.telefone.value|default_if_none:'' }}"
+                >
                 <div class="consent-error">
                   {{ form.telefone.errors }}
                 </div>
             </div>
+
             <div class="field">
                 <label for="preferred-date">Data desejada <span>*</span></label>
-                <input id="preferred-date" name="data" type="date">
+                <input
+                    id="preferred-date"
+                    name="data"
+                    type="date"
+                    value="{{ form.data.value|default_if_none:'' }}"
+                >
                 <div class="consent-error">
                     {{ form.data.errors }}
                 </div>
             </div>
-          <div class="field">
+
+            <div class="field">
               <label for="preferred-time">Período preferido <span>*</span></label>
               <select id="preferred-time" name="periodo">
-                  <option value="">Selecione um período</option>
-                  <option value="manha">Manhã (8h às 12h)</option>
-                  <option value="tarde">Tarde (13h às 17h)</option>
+                <option value="">Selecione um período</option>
+                <option value="manha" {% if form.periodo.value == 'manha' %}selected{% endif %}>
+                    Manhã (8h às 12h)
+                </option>
+                <option value="tarde" {% if form.periodo.value == 'tarde' %}selected{% endif %}>
+                    Tarde (13h às 17h)
+                </option>
               </select>
+
               <div class="consent-error">
                  {{ form.periodo.errors }}
               </div>
           </div>
+
           <div class="field field-wide">
               <label for="message">Mensagem para a ONG <small>(opcional)</small></label>
-              <textarea id="message" name="mensagem" rows="4" placeholder="Conte um pouco sobre você ou tire uma dúvida..."></textarea>
+              <textarea
+                id="message"
+                name="mensagem"
+                rows="4"
+                placeholder="Conte um pouco sobre você ou tire uma dúvida..."
+                >{{ form.mensagem.value|default_if_none:'' }}</textarea>
+
           </div>
         </div>
-        <label class="consent"><input type="checkbox" name="consentimento"><span>Estou ciente de que esta é uma solicitação e aguardo a confirmação da ONG.</span></label> 
+
+        <label class="consent">
+            <input
+                type="checkbox"
+                name="consentimento"
+                {% if form.consentimento.value %}checked{% endif %}
+            ><span>Estou ciente de que esta é uma solicitação e aguardo a confirmação da ONG.</span>
+        </label> 
+        
         <div class="consent-error">
             {{ form.consentimento.errors }}
         </div>
+
         <button class="visit-submit" type="submit"><span>Enviar solicitação</span><span aria-hidden="true">→</span></button>
-        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="form-status {{ message.tags }}" role="alert">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+        
         <p class="privacy-note">Seus dados devem ser usados somente para entrar em contato sobre esta visita.</p>
       </form>
     </section>
