@@ -107,9 +107,6 @@
 
                 <article
                     class="painel-pet-card"
-                    data-kind="{{ pet.especie }}"
-                    data-name="{{ pet.nome }}"
-                    data-search="{{ pet.nome }} {{ pet.raca }} {{ pet.caracteristicas }} {{ pet.instituicao.nome }} {{ pet.instituicao.cidade }}"
                 >
 
                     <div class="painel-pet-photo">
@@ -170,10 +167,6 @@
 
         </div>
 
-        <p class="painel-empty" id="painel-no-pets" hidden>
-            Nenhum animal corresponde a esse filtro.
-        </p>
-
     </section>
 
     <!-- ONGs em destaque -->
@@ -200,6 +193,3 @@
 
 {% endblock %}
 
-{% block extra_js %}
-<script src="{% static 'core/js/pagina_principal.js' %}" defer></script>
-{% endblock %}
