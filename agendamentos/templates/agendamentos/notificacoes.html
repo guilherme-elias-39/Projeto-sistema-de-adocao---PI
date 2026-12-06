@@ -39,7 +39,7 @@
 
     <div class="notifications-layout">
 
-        <!-- Lista de notificações -->
+      
         <section
             class="notifications-card"
             aria-labelledby="notifications-list-title"
@@ -64,7 +64,7 @@
                     class="notification-item{% if not notificacao.lida %} unread{% endif %}"
                     data-notification="{{ notificacao.categoria }}"
                 >
-                    <!-- Ícone conforme a categoria -->
+                   
                     <div
                         class="notification-icon
                         {% if notificacao.categoria == 'agendamento' %}
@@ -108,7 +108,7 @@
                         {% endif %}
                     </div>
 
-                    <!-- Conteúdo -->
+                   
                     <div class="notification-content">
                         <div class="notification-title-row">
                             <h3>{{ notificacao.titulo }}</h3>
@@ -172,7 +172,7 @@
             </div>
         </section>
 
-        <!-- Painel lateral -->
+       
         <aside class="notifications-sidebar">
 
             <section class="notification-info-card">

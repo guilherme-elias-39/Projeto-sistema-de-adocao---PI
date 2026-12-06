@@ -1,31 +1,19 @@
-
-/**
- * Perfil da ONG - MajestAnimais
- * Responsável pela navegação entre as abas
- * de animais e informações da instituição.
- */
-
 document.addEventListener("DOMContentLoaded", function () {
     const tabs = document.querySelectorAll(".tab");
     const animalsPanel = document.getElementById("tab-animais");
     const aboutPanel = document.getElementById("tab-sobre");
 
-    // Verifica se os elementos necessários existem.
     if (!tabs.length || !animalsPanel || !aboutPanel) {
         return;
     }
 
-    /**
-     * Ativa a aba selecionada e atualiza seu painel.
-     */
+    
     function activateTab(selectedTab, moveFocus = false) {
         const showAnimals = selectedTab.dataset.tab === "animais";
 
-        // Controla a exibição dos painéis.
         animalsPanel.hidden = !showAnimals;
         aboutPanel.hidden = showAnimals;
 
-        // Atualiza o estado das abas.
         tabs.forEach(function (tab) {
             const isSelected = tab === selectedTab;
 
@@ -42,19 +30,16 @@ document.addEventListener("DOMContentLoaded", function () {
             );
         });
 
-        // Move o foco quando a navegação é feita pelo teclado.
         if (moveFocus) {
             selectedTab.focus();
         }
     }
 
-    // Configuração inicial das abas.
     const initialTab =
         document.querySelector('.tab[data-tab="animais"]') || tabs[0];
 
     activateTab(initialTab);
 
-    // Eventos de clique e teclado.
     tabs.forEach(function (tab) {
 
         tab.addEventListener("click", function () {

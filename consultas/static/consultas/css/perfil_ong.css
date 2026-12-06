@@ -1,10 +1,3 @@
-
-/* ========================================
-   PERFIL DA ONG - MAJESTANIMAIS
-   CSS refatorado e responsivo
-======================================== */
-
-/* Variáveis de cores */
 :root {
     --green-900: #123f3a;
     --green-800: #14564e;
@@ -22,9 +15,6 @@
     --transition: 0.2s ease;
 }
 
-/* ========================================
-   CONFIGURAÇÕES GERAIS
-======================================== */
 
 .page-container,
 .page-container * {
@@ -51,9 +41,6 @@
     font: inherit;
 }
 
-/* ========================================
-   ESTRUTURA PRINCIPAL
-======================================== */
 
 .profile-layout {
     display: grid;
@@ -79,9 +66,6 @@
     flex-direction: column;
 }
 
-/* ========================================
-   CAPA DA INSTITUIÇÃO
-======================================== */
 
 .cover-photo {
     height: 190px;
@@ -96,9 +80,6 @@
     object-fit: cover;
 }
 
-/* ========================================
-   IDENTIDADE DA ONG
-======================================== */
 
 .identity {
     position: relative;
@@ -167,9 +148,6 @@
     font-weight: 700;
 }
 
-/* ========================================
-   ESTATÍSTICAS
-======================================== */
 
 .stats {
     display: grid;
@@ -207,9 +185,6 @@
     font-size: 11px;
 }
 
-/* ========================================
-   SOBRE A INSTITUIÇÃO
-======================================== */
 
 .profile-sidebar .about {
     padding: 28px 26px 0;
@@ -229,9 +204,6 @@
     overflow-wrap: anywhere;
 }
 
-/* ========================================
-   CONTATOS
-======================================== */
 
 .contact-list {
     display: grid;
@@ -270,9 +242,6 @@
     text-align: center;
 }
 
-/* ========================================
-   BOTÕES
-======================================== */
 
 .page-container .button {
     display: flex;
@@ -336,9 +305,6 @@
     background: var(--green-100);
 }
 
-/* ========================================
-   SEÇÃO DOS ANIMAIS
-======================================== */
 
 .animals-section {
     min-height: 620px;
@@ -389,9 +355,6 @@
     font-weight: 700;
 }
 
-/* ========================================
-   ABAS DE NAVEGAÇÃO
-======================================== */
 
 .tabs {
     display: flex;
@@ -442,9 +405,6 @@
     display: none !important;
 }
 
-/* ========================================
-   CARDS DOS ANIMAIS
-======================================== */
 
 .animal-grid {
     display: grid;
@@ -512,7 +472,7 @@
     font-weight: 800;
 }
 
-/* Informações dos animais */
+
 
 .animal-info {
     padding: 14px;
@@ -560,9 +520,6 @@
     text-decoration: underline;
 }
 
-/* ========================================
-   ESTADO VAZIO
-======================================== */
 
 .empty-message {
     grid-column: 1 / -1;
@@ -577,10 +534,6 @@
     font-size: 13px;
     text-align: center;
 }
-
-/* ========================================
-   ABA SOBRE A ONG
-======================================== */
 
 .about-panel {
     color: #66756f;
@@ -625,9 +578,6 @@
     overflow-wrap: anywhere;
 }
 
-/* ========================================
-   TABLETS E TELAS MÉDIAS
-======================================== */
 
 @media (max-width: 1000px) {
     .profile-layout {
@@ -679,9 +629,6 @@
     }
 }
 
-/* ========================================
-   CELULARES E TELAS PEQUENAS
-======================================== */
 
 @media (max-width: 760px) {
     .page-container {
@@ -720,9 +667,6 @@
     }
 }
 
-/* ========================================
-   CELULARES MUITO PEQUENOS
-======================================== */
 
 @media (max-width: 430px) {
     .animal-grid {
@@ -772,9 +716,6 @@
     }
 }
 
-/* ========================================
-   ACESSIBILIDADE
-======================================== */
 
 @media (prefers-reduced-motion: reduce) {
     .page-container *,

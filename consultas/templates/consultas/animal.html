@@ -13,7 +13,7 @@
 {% block content %}
 <section class="animal-detail">
 
-    <!-- NAVEGAÇÃO ESTRUTURAL -->
+  
     <nav class="breadcrumb" aria-label="Navegação estrutural">
         <a href="{% url 'pagina_principal' %}">Início</a>
 
@@ -28,7 +28,7 @@
 
     <div class="animal-layout">
 
-        <!-- FOTO DO ANIMAL -->
+
         <section class="animal-gallery" aria-label="Foto do animal">
             <div class="gallery-main">
 
@@ -55,13 +55,13 @@
             </p>
         </section>
 
-        <!-- INFORMAÇÕES DO ANIMAL -->
+   
         <section
             class="animal-information"
             aria-labelledby="animal-name"
         >
 
-            <!-- INSTITUIÇÃO RESPONSÁVEL -->
+        
             <div class="animal-topline">
                 <div class="organization">
 
@@ -77,7 +77,7 @@
                 </div>
             </div>
 
-            <!-- NOME DO ANIMAL -->
+    
             <div class="animal-title-row">
                 <div>
                     <p class="eyebrow">
@@ -88,7 +88,7 @@
                 </div>
             </div>
 
-            <!-- INFORMAÇÕES BÁSICAS -->
+           
             <div class="quick-facts" aria-label="Informações básicas">
 
                 <span>
@@ -110,13 +110,13 @@
 
             </div>
 
-            <!-- LOCALIZAÇÃO -->
+       
             <p class="location-line">
                 <span aria-hidden="true">⌖</span>
                 {{ animal.instituicao.cidade }}
             </p>
 
-            <!-- CARACTERÍSTICAS -->
+  
             <section
                 class="detail-section"
                 aria-labelledby="animal-characteristics"
@@ -132,7 +132,7 @@
                 {% endif %}
             </section>
 
-            <!-- DESCRIÇÃO -->
+      
             <section
                 class="detail-section"
                 aria-labelledby="animal-description"
@@ -151,7 +151,7 @@
                 {% endif %}
             </section>
 
-            <!-- SITUAÇÃO DE ADOÇÃO -->
+        
             <section
                 class="detail-section"
                 aria-labelledby="animal-situation"
@@ -164,7 +164,7 @@
                 <p>{{ animal.get_situacao_display }}</p>
             </section>
 
-            <!-- AÇÕES -->
+         
             <div class="animal-actions">
 
                 {% if animal.situacao == 'disponivel' %}

@@ -1,12 +1,3 @@
-/* =========================================
-   CARDS DE ANIMAIS
-   MajestAnimais
-
-   O layout geral é compartilhado com
-   pesquisa_instituicoes.css.
-========================================= */
-
-/* Card de animal */
 .ngo-search-page .pet-card {
     display: flex;
     align-items: center;
@@ -30,7 +21,7 @@
     box-shadow: 0 9px 22px rgba(34, 65, 46, 0.09);
 }
 
-/* Imagem do animal */
+
 .ngo-search-page .pet-card .result-photo {
     flex-shrink: 0;
     width: 66px;
@@ -47,7 +38,7 @@
     object-fit: cover;
 }
 
-/* Informações do animal */
+
 .ngo-search-page .pet-card .result-info {
     flex: 1;
     min-width: 0;
@@ -73,7 +64,7 @@
     font-size: 0.9rem;
 }
 
-/* Seta de acesso ao perfil */
+
 .ngo-search-page .pet-card .result-arrow {
     display: grid;
     place-items: center;
@@ -84,13 +75,13 @@
     text-decoration: none;
 }
 
-/* Foco acessível */
+
 .ngo-search-page .pet-card:focus-within {
     outline: 3px solid #8bbba0;
     outline-offset: 3px;
 }
 
-/* Responsividade */
+
 @media (max-width: 600px) {
     .ngo-search-page .pet-card {
         gap: 12px;

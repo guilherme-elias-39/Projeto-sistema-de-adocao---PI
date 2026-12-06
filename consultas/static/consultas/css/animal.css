@@ -1,11 +1,3 @@
-
-/* ========================================
-   MAJESTANIMAIS — DETALHES DO ANIMAL
-   Compatível com base.html
-======================================== */
-
-/* Estrutura geral */
-
 .animal-detail-page {
     background: var(--background, #f4f8f7);
     color: var(--text, #263936);
@@ -20,7 +12,6 @@
     margin: 0 auto;
 }
 
-/* Navegação estrutural */
 
 .breadcrumb {
     display: flex;
@@ -41,7 +32,6 @@
     text-decoration: underline;
 }
 
-/* Layout principal */
 
 .animal-layout {
     display: grid;
@@ -55,7 +45,6 @@
     box-shadow: var(--shadow, 0 18px 55px rgba(24, 67, 59, 0.09));
 }
 
-/* Foto do animal */
 
 .animal-gallery {
     position: sticky;
@@ -84,7 +73,6 @@
     font-size: 12px;
 }
 
-/* Informações da instituição */
 
 .animal-information {
     min-width: 0;
@@ -134,8 +122,6 @@
     font-size: 12px;
 }
 
-/* Nome do animal */
-
 .animal-title-row {
     display: flex;
     align-items: flex-end;
@@ -158,7 +144,6 @@
     letter-spacing: -0.035em;
 }
 
-/* Informações básicas */
 
 .quick-facts {
     display: flex;
@@ -183,7 +168,6 @@
     font-size: 13px;
 }
 
-/* Características, descrição e situação */
 
 .detail-section {
     margin-top: 19px;
@@ -207,7 +191,6 @@
     line-height: 1.7;
 }
 
-/* Botões e ações */
 
 .animal-actions {
     display: flex;
@@ -273,7 +256,7 @@
     background: var(--green-light, #e6f0ed);
 }
 
-/* Animal indisponível para adoção */
+
 
 .adoption-unavailable {
     margin: 0;
@@ -282,7 +265,7 @@
     line-height: 1.6;
 }
 
-/* Acessibilidade: foco pelo teclado */
+
 
 .breadcrumb a:focus-visible,
 .primary-button:focus-visible,
@@ -291,7 +274,7 @@
     outline-offset: 3px;
 }
 
-/* Responsividade: tablets */
+
 
 @media (max-width: 900px) {
     .animal-layout {
@@ -307,7 +290,7 @@
     }
 }
 
-/* Responsividade: celulares */
+
 
 @media (max-width: 560px) {
     .animal-detail-page #conteudo-principal {
@@ -354,7 +337,7 @@
     }
 }
 
-/* Respeita a preferência por movimento reduzido */
+
 
 @media (prefers-reduced-motion: reduce) {
     *,

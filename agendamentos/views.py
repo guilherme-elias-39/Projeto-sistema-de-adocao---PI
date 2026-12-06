@@ -1,7 +1,9 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from .models import Agendamento, Conversa, Notificacao
+from consultas.models import Instituicao
 from django.http import Http404
+from django.shortcuts import render, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .forms import AgendamentoForm
 from django.urls import reverse #para redicionar o agend cancelado para o espaço cancelado
@@ -63,14 +65,35 @@ def agendar_visita(request, animal_id):
 @login_required(login_url='login')
 def mensagens(request):
 
+    ong_id = request.GET.get('ong')
+
+    # Verifica se o usuário veio de um perfil de instituição
+    if ong_id:
+        instituicao = get_object_or_404(Instituicao, id=ong_id)
+
+        # Recupera a conversa existente ou cria uma nova
+        conversa, criada = Conversa.objects.get_or_create(
+            usuario=request.user,
+            instituicao=instituicao
+        )
+
+        conversa_selecionada = conversa.id
+
+    else:
+        conversa_selecionada = None
+
+    # Busca todas as conversas do usuário
     conversas = Conversa.objects.filter(
-        usuario=request.user 
-    ).select_related('instituicao').prefetch_related('mensagens') 
-    #select_related permite obter os dados da ong junto com o da conversa.
-    #prefetch_related acessa mensagens relacionadas a uma conversa
+        usuario=request.user
+    ).select_related(
+        'instituicao'
+    ).prefetch_related(
+        'mensagens'
+    )
 
     return render(request, 'agendamentos/mensagens.html', {
-        'conversas': conversas, #envia as conversas para o templ que apres. cada uma
+        'conversas': conversas,
+        'conversa_selecionada': conversa_selecionada,
     })
 
 

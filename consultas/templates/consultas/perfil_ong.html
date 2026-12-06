@@ -13,7 +13,7 @@
 <div class="page-container">
     <section class="profile-layout">
 
-        <!-- Informações da instituição -->
+   
         <aside class="profile-sidebar">
 
             <div class="cover-photo">
@@ -54,7 +54,7 @@
                 </div>
             </div>
 
-            <!-- Estatísticas -->
+   
             <div class="stats">
                 <div class="stat">
                     <strong>{{ total_animais|default:0 }}</strong>
@@ -67,7 +67,7 @@
                 </div>
             </div>
 
-            <!-- Descrição -->
+          
             <div class="about">
                 <h2>Sobre a instituição</h2>
 
@@ -78,7 +78,7 @@
                 {% endif %}
             </div>
 
-            <!-- Contatos -->
+          
             <div class="contact-list">
 
                 {% if ong.cidade or ong.estado %}
@@ -111,11 +111,13 @@
 
             </div>
 
-            <!-- Ações -->
-            <a href="{% url 'mensagens' %}"
-               class="button button-primary chat-button">
+         
+            <a href="{% url 'mensagens' %}?ong={{ ong.id }}"
+            class="button button-primary chat-button">
+
                 <span aria-hidden="true">✉</span>
                 Conversar com a instituição
+
             </a>
 
             <p class="chat-hint">
@@ -130,7 +132,7 @@
 
         </aside>
 
-        <!-- Conteúdo principal -->
+      
         <section class="animals-section" aria-labelledby="animals-title">
 
             <div class="section-heading">
@@ -152,7 +154,7 @@
                 </span>
             </div>
 
-            <!-- Abas -->
+      
             <div class="tabs"
                  role="tablist"
                  aria-label="Conteúdo do perfil">
@@ -181,7 +183,7 @@
 
             </div>
 
-            <!-- Aba de animais -->
+          
             <div class="tab-panel"
                  id="tab-animais"
                  role="tabpanel"
@@ -243,7 +245,7 @@
                 </div>
             </div>
 
-            <!-- Aba sobre a ONG -->
+         
             <div class="tab-panel about-panel"
                  id="tab-sobre"
                  role="tabpanel"

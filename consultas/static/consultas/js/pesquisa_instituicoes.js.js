@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const resultsCount = document.getElementById("ngo-count");
     const emptyMessage = document.getElementById("ngo-empty");
 
-    // Verifica se os elementos necessários existem na página.
     if (
         !searchInput ||
         !clearButton ||
@@ -21,7 +20,6 @@ document.addEventListener("DOMContentLoaded", function () {
         resultsContainer.querySelectorAll(".ngo-card")
     );
 
-    // Normaliza o texto para facilitar a pesquisa.
     function normalizeText(text) {
         return text
             .toLocaleLowerCase("pt-BR")
@@ -30,18 +28,15 @@ document.addEventListener("DOMContentLoaded", function () {
             .trim();
     }
 
-    // Atualiza a quantidade de resultados.
     function updateCount(quantity) {
         const label = quantity === 1 ? "resultado" : "resultados";
         resultsCount.textContent = `${quantity} ${label}`;
     }
 
-    // Controla a visibilidade do botão de limpar.
     function updateClearButton() {
         clearButton.hidden = searchInput.value.length === 0;
     }
 
-    // Filtra as instituições já carregadas na página.
     function filterInstitutions() {
         const searchTerm = normalizeText(searchInput.value);
         let visibleCount = 0;
@@ -59,19 +54,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         updateCount(visibleCount);
 
-        // A mensagem aparece somente quando existem cards,
-        // mas nenhum corresponde à pesquisa digitada.
         emptyMessage.hidden =
             cards.length === 0 || visibleCount > 0;
 
         updateClearButton();
     }
 
-    // Pesquisa enquanto a pessoa digita.
     searchInput.addEventListener("input", filterInstitutions);
 
-    // Limpa o campo e envia o formulário para remover
-    // também o filtro aplicado pelo servidor.
     clearButton.addEventListener("click", function () {
         searchInput.value = "";
 
@@ -80,6 +70,5 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Configuração inicial.
     filterInstitutions();
 });
